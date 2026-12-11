@@ -24,7 +24,7 @@ def run_checks():
         code = ""
         start = time.time()
         try:
-            response = requests.get(url, timeout=3)
+            response = requests.get(url, timeout=10)
             seconds = round(response.elapsed.total_seconds(), 2)
             status = "UP"
             code = response.status_code
@@ -48,4 +48,4 @@ def run_checks():
 while True:
     run_checks()
     print("Waiting for 5 minutes")
-    time.sleep(5)
+    time.sleep(300)
