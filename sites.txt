@@ -1,0 +1,15 @@
+https://example.com
+https://google.com
+https://wikipedia.org
+https://github.com
+https://python.org
+https://stackoverflow.com
+https://nation.africa
+https://standardmedia.co.ke
+https://the-star.co.ke
+https://kra.go.ke
+https://ecitizen.go.ke
+https://safaricom.co.ke
+https://kenyaairways.com
+https://jumia.co.ke
+https://thissitedoesnotexist12345.com
