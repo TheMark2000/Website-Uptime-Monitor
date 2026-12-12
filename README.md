@@ -1,4 +1,4 @@
-# Uptime Monitor
+# Website Uptime Monitor
 
 A Python tool that checks a list of websites on a schedule, logs every result, alerts me on Telegram when a site goes down, and shows live status on a dark, dial-based dashboard.
 
