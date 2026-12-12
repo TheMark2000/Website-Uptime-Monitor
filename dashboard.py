@@ -1,12 +1,18 @@
 import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
+import os
 
 st.set_page_config(layout="wide")
+DATA_FILE="results.csv" if os.path.exists("results.csv") else "demo_results.csv"
+DEMO = DATA_FILE == "demo_results.csv"
+
 st.markdown(
     "<h1 style='text-align: center;'> Website Uptime Monitor</h1>",
     unsafe_allow_html=True,
 )
+if DEMO:
+    st.info("Demo mode: showing a snapshot of real monitoring data.The live monitor runs locally.")
 
 def make_dial(title, value, height=250, subtitle=""):
     fig = go.Figure(go.Indicator(
@@ -46,7 +52,8 @@ def make_dial(title, value, height=250, subtitle=""):
 
 @st.fragment(run_every=3)
 def show_dashboard():
-    df = pd.read_csv("results.csv")
+    #df = pd.read_csv("results.csv")
+    df = pd.read_csv(DATA_FILE)
     df.columns = df.columns.str.lower()
     latest = df.groupby("url").tail(1)
 
@@ -55,7 +62,6 @@ def show_dashboard():
     up["code"] = up["code"].astype(int)
 
     st.caption(f"Last check: {df['time'].iloc[-1]}")
-
     left, middle, right = st.columns([1.2, 3, 1.2])
 
     with left:
